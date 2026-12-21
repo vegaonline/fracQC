@@ -1,0 +1,144 @@
+\documentclass[10pt, a4paper]{book}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{braket}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{caption}
+
+
+\onehalfspacing
+
+\definecolor{primaryblue}{RGB}{20, 60, 115}
+\definecolor{accentpurple}{RGB}{88, 44, 131}
+\definecolor{lightgray}{RGB}{246, 248, 250}
+\definecolor{codeborder}{RGB}{208, 215, 222}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primaryblue,
+    urlcolor=primaryblue,
+    pdftitle={Selected topics on the Quantum Computing}
+}
+
+\lstset{
+    backgroundcolor=\color{lightgray},
+    frame=single,
+    rulecolor=\color{codeborder},
+    basicstyle=\ttfamily\footnotesize,
+    breaklines=true,
+    columns=fullflexible,
+    keepspaces=true,
+    showstringspaces=false
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+
+\makeatletter
+\AtEndDocument{\label{mylastpage}}
+\makeatother
+
+\lhead{\small\textcolor{gray}{Selected Topics on the Quantum Computing}}
+\rhead{\small\textcolor{gray}{Quantum Computing}}
+\cfoot{\thepage\ / \pageref{mylastpage}}
+
+\title{
+    \vspace{-1cm}
+    \textbf{\Large Selected Topics on the Quantum Computing} \\[0.4em]
+    \large Discussion on a few selected topics on the Quantum Computing and ideas of using fractional calculus)
+}
+\author{
+    \textbf{Abhijit Bhattacharyya} \\[0.3em]
+    \small Email: \href{mailto:abhihere@gmail.com}{\texttt{abhihere@gmail.com}}
+}
+
+\date{December 21, 2026}
+
+\begin{document}
+    \maketitle
+    \thispagestyle{empty}
+
+    \tableofcontents[]
+    \newpage
+
+    \section{Introduction}
+
+
+
+    \section{Designing ideas of Transmon}
+    Here we try to understand design philosophy of fabricating a transmon qubit. Transmon may be fabricated with different superconducting metals like like Aluminium ($Al$), Niobium ($Nb$), Titanium Nitride ($TiN$) etc evaporating on a substrate like Sapphire or High Resistivity silicon - (HR-Si) ($\epsilon_r$ = $11.9$).
+
+    Let us consider that metal evaporation method like ``e-beam'' is used to create first layer on the substrate and designate as ``bottom'' layer. Let us create an oxide layer on the top of this ``bottom'' layer by controlling pressure ($p$) and exposure time ($t$) such that typical 1-10 mbar of $O_2$ gas is infused for say $10$ - $30$ minutes to create $1.2 - 1.8$ $nm$. After flushing out the $O_2$, second evaporation is carried over to create second metal layer designated as ``top'' layer.  Both the metal layers can have different thicknesses. One may compute two different gap energy for both the top and bottom layers and then determine the effective gap energy for the setup. The area where top and bottom layer overlaps is the junction. \\
+
+
+    Let us consider different parameter properties in the following list.
+    \begin{enumerate}
+        \item The overlapping dimensions : Let sides of the overlapping area be $w1$ and $w2$ giving area footprint $A_J$ $=$ $w1 \times w2$. Usually, the overlapping area is kept between $0.01$ ($100$ $nm$ $\times$ $100$ $nm$) to $0.04$ $\mu m^2$ ($200$ $nm$ $\times$ $200$ $nm$) .
+        \item For $Al$, gap energy ($\Delta$) increases as thickness ($d$) decreases while for others like $Pb$, $Nb$, $TiN$ etc. gap energy increase as thickness increases.
+        \begin{align}
+            \Delta(d) \approx \Delta_{bulk} + \frac{a}{d}, \label{eq:delta_d_relation}
+        \end{align}
+        where, $\Delta(d)$ = gap energy of a layer having thickness $d$, $\Delta_{bulk}$ = gap energy of bulk metal  $\approx$ $180 \mu eV$, $a$ = deposition dependent constant $\approx$ $500$ - $700$ $\mu eV.nm$ for standard e-beam evaporated film. It is a trade practice to keep thickness of the bottom layer as smaller than that of the top layer so that overlapping is better.
+        Hence let us consider that $\Delta_T$ and $\Delta_B$ are the gap energies for bottom ($d_B$) and top ($d_T$) layers respectively. One can derive the effective gap energy ($\Delta_{eff}$) of the junction as
+        \begin{align}
+            \kappa &= \frac{\left| \Delta_T - \Delta_B \right|}{\Delta_T + \Delta_B}, \label{eq:elliptic_k}\\
+            \Delta_{eff} &= \left( \frac{2 \Delta_T \Delta_B}{\Delta_T + \Delta_B}\right) \frac{2}{\pi}
+            K\left(\kappa^2 \right), \label{eq:deltaEff}
+        \end{align}
+        where, $K(\kappa)$ is the elliptic integral of the first kind.
+        \item Thickness of the oxide layer ($t_{ox}$) like $AlOx$ layer. Since this layer defines the quantum tunneling, it is important to setup as perfect as possible. This layer defines $R_n$ -- the Ambegaokar-Baratoff resistance at $T \rightarrow 0$ which actually defines the critical current $I_c$.
+        \begin{align}
+            R_n (t_{ox}, A_J) \propto \frac{t_{ox}}{A_J} \exp\left[\frac{2 \sqrtsign{2 m^\star\phi_0}}{\hbar} t_{ox} \right], \label{eq:Rnt}
+        \end{align}
+        where, $\phi_0$ $\approx$ $1.5-2.0$ $eV$ is usual oxide barrier height and $m^\star$ is the effective electron mass.
+        \item $R_n$ -- the Ambegaokar-Baratoff resistance at $T \rightarrow 0$. Practically one measures room temperature (at $300$ $K$) resistance of the junction designated as $R_{RT}$ and then scale it up to get the value at $0K$ as
+        \begin{align}
+            R_n = \alpha \times R_{RT}, \text{ where, $\alpha$ = $1.12$ - $1.15$.}
+        \end{align}
+        It is experimentally observed for $Al$ that $R_n$ must lie within $7-10$ $k\Omega$.
+        \item To fix the critical current throught junction, one may use effective gap energy as
+        \begin{align}
+            I_c R_n &= \frac{1}{2} \Delta_{eff} \pi, \label{eq:IcRn_gapEeff}\\
+            I_c     &= \frac{I_c R_n}{R_n}.  \label{eq:getIc}
+        \end{align}
+        \item Now one may deternine two important junction parameters $E_J$ and $L_J$ from the parameters obtained till now.
+        \begin{align}
+            \text{Josephson energy = } E_J &= \frac{\Phi_0  I_c}{2 \pi}, \label{eq:get_EJ} \\
+            \text{Josephson inductance = } L_J &= \frac{\Phi_0}{2 \pi I_c}, \label{eq:get_LJ} \\
+            \text{ where, Magnetic Flux Quantum = } \Phi_0 &=\frac{h}{2e}.
+        \end{align}
+
+        An example may provide some more clarity in this regard. Let us consider aluminium is evaporated on $HR-Si$ substrate.  Let the junction has footprint of say $0.020$ $\mu m^2$. We also consider that thicknesses of the top layer is $60$ $nm$ and of the bottom layer is $20$ $nm$. Let the room temperature resistance measured at $300K$ be $8$ $k\Omega$ which shows $R_n$ as $9.064$ $k\Omega$. Thus the gap energy for the top electrode be $190$ $\mu eV$ and that of the bottom electrode be $210$ $\mu eV$ clearly showing a mismatch of about $20$ $\mu eV$ having equivalent frequency of $4.836$ $GHz$. It is important to understand that this mismatch does not create any error or the corresponding frequency does not interact with the junction operating frequency. Therefore the effective gap energy of the junction is  $199.625$ $\mu eV$. Therefore, $I_c \times R_n$ is $313.57$ $\mu V$ which gives $I_c$ as  $34.595$ $nA$. These parameters provide two important junction parameters as $E_J/h$ = $17.183$ $GHz$ and $L_J$ = $9.513$ $nH$.
+
+
+
+
+
+
+    \end{enumerate}
+
+
+
+    % The Bibliography
+    \begin{thebibliography}{99}
+        \bibitem{todreas2021} Todreas, ~N. ~E. and Kazimi, ~M. ~S., Nuclear Systems, Volume 1: Thermal Hydraulic Fundamentals, $3^{rd}$ Ed., CRC Press, 2021.
+
+
+    \end{thebibliography}
+
+
+
+\end{document}

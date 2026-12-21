@@ -1,0 +1,10 @@
+articles/*.log
+articles/*.aux
+articles/*.pdf
+articles/*.out
+articles/*.gz
+articles/*.toc
+*.swp
+CODES/.ipynb_checkpoints/
+Others/
+DOCS/
